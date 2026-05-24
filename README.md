@@ -8,6 +8,8 @@ MTA:SA forces automatic updates with no opt-out option. Version **1.6.0-9.23779*
 
 The update server (`updatesa.multitheftauto.com`) resolves to a single IP. Blocking outbound TCP port 80 to that IP prevents both the version check and any update downloads, while leaving all other game traffic unaffected.
 
+> **Disclaimer:** Using these scripts may violate MTA:SA's Terms of Service. Use at your own risk.
+
 ## Scripts
 
 | Script | What it does |
@@ -23,29 +25,41 @@ The update server (`updatesa.multitheftauto.com`) resolves to a single IP. Block
 
 ## Usage
 
-**One-time setup** (run PowerShell as Administrator):
+**1. Download the scripts**
+
+Click **Code → Download ZIP** at the top of this page, extract it somewhere, then continue below.
+
+**2. Open PowerShell as Administrator in the script folder**
+
+Search for **PowerShell** in the Start menu, right-click it, and choose **Run as administrator**. Then navigate to the extracted folder:
 
 ```powershell
-.\block.ps1
+cd "C:\path\to\extracted\folder"
+```
+
+**3. Run the block script**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\block.ps1
 ```
 
 The firewall rule persists across reboots — you don't need to run this again.
 
-**If MTA:SA starts auto-updating again** (team changed the update server IP), refresh the rule:
-
-```powershell
-.\unblock.ps1
-.\block.ps1
-```
+**If MTA:SA starts auto-updating again** (update server IP changed), just rerun the script — it removes the old rule automatically.
 
 **To permanently re-enable updates** (e.g. you want to upgrade):
 
 ```powershell
-.\unblock.ps1
+powershell -ExecutionPolicy Bypass -File .\unblock.ps1
 ```
+
+## Manually upgrading MTA:SA
+
+If you ever want to upgrade to a newer version manually, the MTA:SA installer works fine with the block rule still enabled — no need to unblock first. The installer may show an extra firewall warning screen during installation; you can safely ignore it.
+
+![Firewall warning screen during MTA:SA installation](images/installer.jpg)
 
 ## Notes
 
-- `block.ps1` is safe to re-run — it removes any existing rule before adding a fresh one
-- The rule name is `mtasa-autoupdate-blocker` — visible in Windows Defender Firewall under Outbound Rules
-- DNS resolution uses Cloudflare's DNS-over-HTTPS (`1.1.1.1`) to get the real IP regardless of any local hosts file modifications
+- The firewall rule is named `mtasa-autoupdate-blocker` — visible in Windows Defender Firewall under Outbound Rules
+- DNS resolution uses Cloudflare's DNS-over-HTTPS (`1.1.1.1`) to avoid local hosts file interference

@@ -23,7 +23,7 @@ The update server (`updatesa.multitheftauto.com`) resolves to a single IP. Block
 
 ## Usage
 
-**One-time setup:**
+**One-time setup** (run PowerShell as Administrator):
 
 ```powershell
 .\block.ps1

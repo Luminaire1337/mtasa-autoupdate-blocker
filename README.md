@@ -17,7 +17,7 @@ The update server (`updatesa.multitheftauto.com`) resolves to a single IP. Block
 
 ## Requirements
 
-- Windows 11 (untested on Windows 10)
+- Windows 10 or newer
 - PowerShell 5.1 or newer
 - Administrator privileges (both scripts enforce this)
 

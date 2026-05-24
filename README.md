@@ -1,4 +1,4 @@
-# MTA:SA Update Firewall Scripts
+# MTA:SA Autoupdate Blocker
 
 PowerShell scripts that block MTA:SA's auto-update mechanism by adding a Windows Firewall rule that prevents the game from reaching its update server.
 
@@ -17,7 +17,7 @@ The update server (`updatesa.multitheftauto.com`) resolves to a single IP. Block
 
 ## Requirements
 
-- Windows
+- Windows 11 (untested on Windows 10)
 - PowerShell 5.1 or newer
 - Administrator privileges (both scripts enforce this)
 

@@ -23,19 +23,26 @@ The update server (`updatesa.multitheftauto.com`) resolves to a single IP. Block
 
 ## Usage
 
-**Before launching MTA:SA** — run once per session or permanently:
+**One-time setup:**
 
 ```powershell
 .\block.ps1
 ```
 
-**To re-enable updates** (e.g. when you decide to upgrade):
+The firewall rule persists across reboots — you don't need to run this again.
+
+**If MTA:SA starts auto-updating again** (team changed the update server IP), refresh the rule:
+
+```powershell
+.\unblock.ps1
+.\block.ps1
+```
+
+**To permanently re-enable updates** (e.g. you want to upgrade):
 
 ```powershell
 .\unblock.ps1
 ```
-
-The firewall rule persists across reboots until you explicitly remove it with `unblock.ps1`. You only need to run `block.ps1` once unless the update server IP changes, in which case re-running it will refresh the rule automatically.
 
 ## Notes
 
